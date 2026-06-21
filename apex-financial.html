@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apex Financial Advisory</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0A1F44;
+    --navy-light: #112654;
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --cream: #F8F7F4;
+    --charcoal: #2C2C2C;
+    --muted: #6B7280;
+    --border: #E5E5E0;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; color: var(--charcoal); background: var(--cream); }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--navy);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .logo { font-family: 'Playfair Display', serif; color: #fff; font-size: 1.25rem; letter-spacing: 0.02em; }
+  .logo span { color: var(--gold); }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.875rem; font-weight: 400; letter-spacing: 0.03em; transition: color 0.2s; }
+  nav ul a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: var(--navy);
+    padding: 0.5rem 1.25rem; border-radius: 4px;
+    font-size: 0.875rem; font-weight: 500; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold-light); }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    padding: 100px 5% 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    border: 80px solid rgba(201,168,76,0.07);
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -60px; left: 10%;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    border: 50px solid rgba(201,168,76,0.05);
+  }
+  .hero-inner { max-width: 760px; position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(201,168,76,0.15);
+    color: var(--gold);
+    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.35rem 1rem; border-radius: 20px;
+    border: 1px solid rgba(201,168,76,0.3);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    color: #fff; line-height: 1.2; font-weight: 700;
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 em { color: var(--gold); font-style: normal; }
+  .hero p {
+    font-size: 1.1rem; color: rgba(255,255,255,0.7);
+    line-height: 1.75; max-width: 600px; margin-bottom: 2.5rem;
+  }
+  .hero-cta { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--navy);
+    padding: 0.875rem 2rem; border-radius: 4px;
+    font-weight: 500; font-size: 1rem; text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .trust-line {
+    display: flex; gap: 1.5rem; flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+  .trust-item { color: rgba(255,255,255,0.6); font-size: 0.85rem; display: flex; align-items: center; gap: 0.4rem; }
+  .trust-item::before { content: '✓'; color: var(--gold); font-weight: 600; }
+
+  /* SECTION COMMON */
+  section { padding: 80px 5%; }
+  .section-label {
+    font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    color: var(--navy); font-weight: 700; line-height: 1.25;
+    margin-bottom: 1rem;
+  }
+  .section-sub { color: var(--muted); font-size: 1rem; line-height: 1.7; max-width: 560px; }
+
+  /* PAIN POINTS */
+  .pain { background: #fff; }
+  .pain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .pain-card {
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 1.75rem; background: var(--cream);
+    position: relative;
+  }
+  .pain-card::before {
+    content: '"'; font-family: 'Playfair Display', serif;
+    font-size: 4rem; color: var(--gold); opacity: 0.3;
+    position: absolute; top: 0.5rem; right: 1rem;
+    line-height: 1;
+  }
+  .pain-card p { color: var(--charcoal); font-size: 0.975rem; line-height: 1.65; }
+
+  /* SERVICES */
+  .services { background: var(--cream); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .service-card {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 8px; padding: 2rem;
+    border-top: 3px solid var(--gold);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(10,31,68,0.08); }
+  .service-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .service-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--navy); margin-bottom: 0.75rem; }
+  .service-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.65; }
+
+  /* STATS */
+  .stats { background: var(--navy); padding: 60px 5%; }
+  .stats-inner { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 2rem; text-align: center; max-width: 900px; margin: 0 auto; }
+  .stat-number { font-family: 'Playfair Display', serif; font-size: 2.75rem; color: var(--gold); font-weight: 700; }
+  .stat-label { color: rgba(255,255,255,0.6); font-size: 0.875rem; margin-top: 0.25rem; }
+  .stats-title { text-align: center; font-family: 'Playfair Display', serif; color: #fff; font-size: 1.5rem; margin-bottom: 3rem; }
+
+  /* TESTIMONIALS */
+  .testimonials { background: #fff; }
+  .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .testi-card {
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: 8px; padding: 2rem;
+  }
+  .stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 1rem; }
+  .testi-card blockquote { font-size: 0.975rem; line-height: 1.7; color: var(--charcoal); margin-bottom: 1.25rem; font-style: italic; }
+  .testi-author { font-weight: 500; font-size: 0.875rem; color: var(--navy); }
+  .testi-role { font-size: 0.8rem; color: var(--muted); }
+
+  /* FORM */
+  .form-section { background: var(--cream); }
+  .form-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; max-width: 1100px; }
+  @media (max-width: 768px) { .form-inner { grid-template-columns: 1fr; gap: 2rem; } }
+  .form-left h2 { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--navy); margin-bottom: 1rem; }
+  .form-left p { color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; }
+  .form-promise { display: flex; flex-direction: column; gap: 0.6rem; }
+  .promise-item { display: flex; align-items: center; gap: 0.6rem; font-size: 0.9rem; color: var(--charcoal); }
+  .promise-item::before { content: '✓'; color: var(--gold); font-weight: 700; font-size: 1rem; }
+  .form-box {
+    background: var(--navy); border-radius: 12px;
+    padding: 2.5rem;
+  }
+  .form-box h3 { font-family: 'Playfair Display', serif; color: #fff; font-size: 1.25rem; margin-bottom: 1.75rem; }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label { display: block; color: rgba(255,255,255,0.7); font-size: 0.8rem; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 0.4rem; }
+  .form-group input, .form-group select {
+    width: 100%; padding: 0.75rem 1rem;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 6px; color: #fff; font-size: 0.95rem;
+    font-family: 'DM Sans', sans-serif;
+    outline: none; transition: border 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: var(--gold); }
+  .form-group select option { background: var(--navy); }
+  .form-group input::placeholder { color: rgba(255,255,255,0.3); }
+  .btn-submit {
+    width: 100%; background: var(--gold); color: var(--navy);
+    padding: 1rem; border: none; border-radius: 6px;
+    font-size: 1rem; font-weight: 500; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s; margin-top: 0.5rem;
+  }
+  .btn-submit:hover { background: var(--gold-light); }
+
+  /* FAQ */
+  .faq { background: #fff; }
+  .faq-list { max-width: 700px; margin-top: 3rem; display: flex; flex-direction: column; gap: 1px; }
+  .faq-item { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 0.75rem; }
+  .faq-q {
+    padding: 1.25rem 1.5rem;
+    font-weight: 500; color: var(--navy); font-size: 0.975rem;
+    cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    background: #fff;
+  }
+  .faq-q::after { content: '+'; color: var(--gold); font-size: 1.25rem; font-weight: 300; }
+  .faq-a { padding: 0 1.5rem 1.25rem; color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+
+  /* FINAL CTA */
+  .final-cta {
+    background: var(--gold);
+    padding: 80px 5%; text-align: center;
+  }
+  .final-cta h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 3vw, 2.25rem); color: var(--navy); margin-bottom: 1rem; }
+  .final-cta p { color: rgba(10,31,68,0.7); margin-bottom: 2rem; font-size: 1rem; }
+  .btn-navy {
+    background: var(--navy); color: #fff;
+    padding: 1rem 2.5rem; border-radius: 4px;
+    font-size: 1rem; font-weight: 500; text-decoration: none;
+    display: inline-block; transition: background 0.2s;
+  }
+  .btn-navy:hover { background: var(--navy-light); }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy); padding: 2rem 5%;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+  }
+  footer .logo { font-size: 1rem; }
+  footer p { color: rgba(255,255,255,0.4); font-size: 0.8rem; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-inner { animation: fadeUp 0.7s ease forwards; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Apex <span>Financial</span></div>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Book a Call</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Financial Advisory · Strategy · Tax Planning</div>
+    <h1>Stop Leaving Money<br>on the Table.<br><em>Get CFO-Level Strategy.</em></h1>
+    <p>Apex Financial Advisory helps small and mid-size businesses reduce tax liability, clean up their books, and build a financial roadmap that actually works.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Book Your Free Discovery Call →</a>
+    </div>
+    <div class="trust-line">
+      <span class="trust-item">No obligation</span>
+      <span class="trust-item">30-minute call</span>
+      <span class="trust-item">Real advice, not a sales pitch</span>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN POINTS -->
+<section class="pain" id="about">
+  <div class="section-label">Sound familiar?</div>
+  <h2 class="section-title">You're not alone if you've thought this</h2>
+  <div class="pain-grid">
+    <div class="pain-card"><p>I have no idea if my business is actually profitable month to month.</p></div>
+    <div class="pain-card"><p>Tax season hits me like a surprise every single year.</p></div>
+    <div class="pain-card"><p>I'm making money — but there's never cash in the account.</p></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-label">What we do</div>
+  <h2 class="section-title">Here's exactly how we help</h2>
+  <p class="section-sub">We work with business owners who are done guessing and ready to build financial clarity into everything they do.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <h3>Financial Clarity</h3>
+      <p>Monthly bookkeeping, P&L reports, and cash flow analysis so you always know exactly where you stand.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🧾</div>
+      <h3>Tax Strategy</h3>
+      <p>Proactive planning year-round — not just scrambling at filing time. We find savings others miss.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🗺️</div>
+      <h3>Business Advisory</h3>
+      <p>Quarterly strategy sessions to set goals, track KPIs, and make smarter, data-backed decisions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stats-title">Why business owners choose Apex</div>
+  <div class="stats-inner">
+    <div>
+      <div class="stat-number">$2.4M+</div>
+      <div class="stat-label">In tax savings identified for clients</div>
+    </div>
+    <div>
+      <div class="stat-number">150+</div>
+      <div class="stat-label">Businesses served across 12 industries</div>
+    </div>
+    <div>
+      <div class="stat-number">98%</div>
+      <div class="stat-label">Client retention rate year over year</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-label">Client stories</div>
+  <h2 class="section-title">Don't take our word for it</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <blockquote>"Before Apex, I was guessing at my finances every month. Now I have a clear picture and a plan. Best investment I've made in my business."</blockquote>
+      <div class="testi-author">Marcus T.</div>
+      <div class="testi-role">E-commerce founder</div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <blockquote>"They found $34,000 in deductions my previous accountant missed. I wish I'd found them three years sooner."</blockquote>
+      <div class="testi-author">Sandra K.</div>
+      <div class="testi-role">Consulting firm owner</div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="form-section" id="contact">
+  <div class="form-inner">
+    <div class="form-left">
+      <div class="section-label">Get started</div>
+      <h2>Ready to take control of your finances?</h2>
+      <p>Book your free 30-minute discovery call. We'll review your current situation and tell you exactly where we can help — no fluff, no pressure.</p>
+      <div class="form-promise">
+        <div class="promise-item">Completely free, no credit card required</div>
+        <div class="promise-item">Speak directly with a senior advisor</div>
+        <div class="promise-item">Get actionable insights on the call</div>
+        <div class="promise-item">Most clients onboarded within 5 business days</div>
+      </div>
+    </div>
+    <div class="form-box">
+      <h3>Book Your Free Discovery Call</h3>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="John Smith">
+      </div>
+      <div class="form-group">
+        <label>Business Email</label>
+        <input type="email" placeholder="john@yourbusiness.com">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+1 (555) 000-0000">
+      </div>
+      <div class="form-group">
+        <label>Biggest Challenge</label>
+        <select>
+          <option>Tax Strategy</option>
+          <option>Bookkeeping & Reporting</option>
+          <option>Cash Flow Management</option>
+          <option>General Advisory</option>
+        </select>
+      </div>
+      <button class="btn-submit">Book My Free Call →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="section-label">Questions</div>
+  <h2 class="section-title">Frequently asked questions</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q">Is the discovery call really free?</div>
+      <div class="faq-a">Yes, completely. No credit card, no commitment — just a straightforward conversation about your business.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What size businesses do you work with?</div>
+      <div class="faq-a">We primarily work with businesses generating $200K–$5M in annual revenue across a wide range of industries.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Do you work with businesses outside the US?</div>
+      <div class="faq-a">Currently we serve US-based businesses only. We're expanding internationally in 2025.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How quickly can we get started?</div>
+      <div class="faq-a">Most clients are fully onboarded and active within 5 business days of their discovery call.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <h2>Your competitors are already working<br>with a financial advisor. Are you?</h2>
+  <p>One call could change the trajectory of your business finances.</p>
+  <a href="#contact" class="btn-navy">Book Your Free Discovery Call →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Apex <span>Financial</span></div>
+  <p>© 2025 Apex Financial Advisory. All rights reserved. · Spec project for portfolio purposes.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LunaGlow — Skincare Gummies</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blush: #F5E6E0;
+    --rose: #D4857A;
+    --rose-dark: #B86E63;
+    --deep: #2D1F1A;
+    --sand: #F9F4F0;
+    --moss: #7A8C6E;
+    --cream: #FBF8F5;
+    --muted: #9A8880;
+    --border: #EDE3DC;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; color: var(--deep); background: var(--cream); }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(251,248,245,0.96);
+    backdrop-filter: blur(10px);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+    border-bottom: 1px solid var(--border);
+  }
+  .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--deep); letter-spacing: 0.05em; }
+  .logo span { color: var(--rose); }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul a { color: var(--muted); text-decoration: none; font-size: 0.875rem; letter-spacing: 0.03em; transition: color 0.2s; }
+  nav ul a:hover { color: var(--deep); }
+  .nav-cta {
+    background: var(--rose); color: #fff;
+    padding: 0.5rem 1.25rem; border-radius: 100px;
+    font-size: 0.875rem; font-weight: 500; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--rose-dark); }
+
+  /* HERO */
+  .hero {
+    background: var(--blush);
+    padding: 80px 5%;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+    position: relative; overflow: hidden;
+    min-height: 85vh;
+  }
+  @media (max-width: 768px) { .hero { grid-template-columns: 1fr; min-height: auto; } }
+  .hero::before {
+    content: ''; position: absolute;
+    top: -120px; right: -120px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: rgba(212,133,122,0.12);
+  }
+  .hero-left { position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: #fff; border: 1px solid var(--border);
+    color: var(--muted); font-size: 0.75rem; letter-spacing: 0.08em;
+    padding: 0.35rem 1rem; border-radius: 100px;
+    margin-bottom: 1.75rem;
+  }
+  .hero-badge::before { content: '✨'; }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    color: var(--deep); line-height: 1.1; font-weight: 600;
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 em { color: var(--rose); font-style: italic; }
+  .hero p {
+    font-size: 1rem; color: var(--muted);
+    line-height: 1.75; max-width: 460px; margin-bottom: 2rem;
+  }
+  .hero-cta { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .btn-rose {
+    background: var(--rose); color: #fff;
+    padding: 0.9rem 2rem; border-radius: 100px;
+    font-weight: 500; font-size: 0.95rem; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-rose:hover { background: var(--rose-dark); transform: translateY(-1px); }
+  .btn-ghost {
+    color: var(--deep); font-size: 0.9rem; text-decoration: none;
+    display: flex; align-items: center; gap: 0.4rem;
+    border-bottom: 1px solid var(--deep); padding-bottom: 2px;
+    transition: color 0.2s;
+  }
+  .hero-trust { display: flex; gap: 1.5rem; }
+  .trust-pill { display: flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; color: var(--muted); }
+  .trust-pill span { color: var(--rose); font-weight: 500; }
+  .hero-right { position: relative; }
+  .product-visual {
+    background: #fff;
+    border-radius: 32px;
+    aspect-ratio: 1;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    border: 1px solid var(--border);
+    position: relative; overflow: hidden;
+    padding: 3rem;
+  }
+  .product-visual::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(245,230,224,0.6) 0%, transparent 70%);
+  }
+  .product-emoji { font-size: 8rem; position: relative; z-index: 1; }
+  .product-name { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--deep); margin-top: 1rem; position: relative; z-index: 1; }
+  .product-sub { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; position: relative; z-index: 1; }
+  .rating-badge {
+    position: absolute; bottom: 1.5rem; left: 1.5rem;
+    background: var(--deep); color: #fff;
+    border-radius: 12px; padding: 0.75rem 1rem;
+    font-size: 0.8rem;
+  }
+  .rating-stars { color: #F5C842; font-size: 0.9rem; }
+  .reviews-badge {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    background: var(--rose); color: #fff;
+    border-radius: 100px; padding: 0.4rem 1rem;
+    font-size: 0.75rem; font-weight: 500;
+  }
+
+  /* QUIZ STRIP */
+  .quiz-strip {
+    background: var(--deep);
+    padding: 3rem 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .quiz-left h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; color: #fff; font-weight: 600; margin-bottom: 0.25rem; }
+  .quiz-left p { color: rgba(255,255,255,0.55); font-size: 0.875rem; }
+  .quiz-steps { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .quiz-step { display: flex; align-items: center; gap: 0.5rem; }
+  .step-num { width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 500; flex-shrink: 0; }
+  .step-text { color: rgba(255,255,255,0.65); font-size: 0.85rem; }
+  .btn-quiz {
+    background: var(--rose); color: #fff;
+    padding: 0.9rem 2rem; border-radius: 100px;
+    font-weight: 500; font-size: 0.95rem; text-decoration: none;
+    white-space: nowrap; transition: background 0.2s;
+    display: inline-block;
+  }
+  .btn-quiz:hover { background: var(--rose-dark); }
+
+  /* SECTION COMMON */
+  section { padding: 90px 5%; }
+  .section-label { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rose); font-weight: 500; margin-bottom: 0.75rem; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.75rem, 3vw, 2.5rem); color: var(--deep); font-weight: 600; line-height: 1.2; margin-bottom: 1rem; }
+  .section-sub { color: var(--muted); font-size: 0.975rem; line-height: 1.75; max-width: 520px; }
+
+  /* BENEFITS */
+  .benefits { background: var(--sand); }
+  .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin-top: 3rem; }
+  .benefit-card {
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: 20px; padding: 2rem;
+    transition: transform 0.2s;
+  }
+  .benefit-card:hover { transform: translateY(-4px); }
+  .benefit-icon { font-size: 2.25rem; margin-bottom: 1rem; }
+  .benefit-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; color: var(--deep); margin-bottom: 0.5rem; }
+  .benefit-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.65; }
+
+  /* HOW IT WORKS */
+  .how { background: var(--cream); }
+  .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; margin-top: 3rem; position: relative; }
+  .step-card { padding: 2rem; position: relative; text-align: center; }
+  .step-card:not(:last-child)::after {
+    content: '→'; position: absolute; right: -0.5rem; top: 50%;
+    transform: translateY(-50%); color: var(--border); font-size: 1.5rem;
+  }
+  .step-circle { width: 60px; height: 60px; border-radius: 50%; background: var(--blush); border: 2px solid var(--rose); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; }
+  .step-num-label { font-size: 0.7rem; color: var(--rose); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .step-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; color: var(--deep); margin-bottom: 0.5rem; }
+  .step-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+
+  /* INGREDIENTS */
+  .ingredients { background: var(--deep); padding: 90px 5%; }
+  .ingredients-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  @media (max-width: 768px) { .ingredients-inner { grid-template-columns: 1fr; gap: 2.5rem; } }
+  .ingredients .section-label { color: rgba(212,133,122,0.8); }
+  .ingredients .section-title { color: #fff; }
+  .ingredients .section-sub { color: rgba(255,255,255,0.55); }
+  .ingredient-list { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+  .ingredient-item { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; }
+  .ingredient-icon { font-size: 1.5rem; }
+  .ingredient-item h4 { color: #fff; font-size: 0.9rem; font-weight: 500; }
+  .ingredient-item p { color: rgba(255,255,255,0.45); font-size: 0.8rem; margin-top: 0.15rem; }
+  .cert-badges { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 2rem; }
+  .cert-badge { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.6); font-size: 0.75rem; padding: 0.4rem 1rem; border-radius: 100px; }
+  .gummy-visual {
+    background: rgba(255,255,255,0.04);
+    border-radius: 28px;
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 3rem;
+    text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 1rem;
+  }
+  .gummy-big { font-size: 7rem; }
+  .gummy-label { font-family: 'Cormorant Garamond', serif; color: rgba(255,255,255,0.7); font-size: 1.1rem; }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--sand); }
+  .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 3rem; }
+  .testi-card { background: var(--cream); border: 1px solid var(--border); border-radius: 20px; padding: 1.75rem; }
+  .testi-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+  .testi-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--blush); display: flex; align-items: center; justify-content: center; font-size: 1.25rem; }
+  .stars { color: #F5C842; font-size: 0.85rem; }
+  .verified { font-size: 0.7rem; color: var(--moss); font-weight: 500; margin-top: 0.15rem; }
+  .testi-card blockquote { font-size: 0.9rem; line-height: 1.7; color: var(--deep); font-style: italic; margin-bottom: 1rem; }
+  .testi-name { font-weight: 500; font-size: 0.85rem; color: var(--deep); }
+  .testi-detail { font-size: 0.78rem; color: var(--muted); }
+
+  /* OFFER */
+  .offer { background: var(--blush); }
+  .offer-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  @media (max-width: 768px) { .offer-inner { grid-template-columns: 1fr; gap: 2.5rem; } }
+  .offer-box { background: #fff; border-radius: 24px; padding: 2.5rem; border: 1px solid var(--border); }
+  .offer-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--deep); margin-bottom: 0.25rem; }
+  .offer-tag { display: inline-block; background: var(--moss); color: #fff; font-size: 0.7rem; font-weight: 500; padding: 0.25rem 0.75rem; border-radius: 100px; margin-bottom: 1rem; }
+  .pricing { display: flex; align-items: baseline; gap: 0.5rem; margin: 1.25rem 0; }
+  .price-main { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 600; color: var(--deep); }
+  .price-old { font-size: 1.1rem; color: var(--muted); text-decoration: line-through; }
+  .price-save { background: var(--rose); color: #fff; font-size: 0.75rem; font-weight: 500; padding: 0.25rem 0.6rem; border-radius: 100px; }
+  .offer-perks { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; }
+  .offer-perk { display: flex; align-items: center; gap: 0.6rem; font-size: 0.875rem; color: var(--deep); }
+  .offer-perk::before { content: '✓'; color: var(--moss); font-weight: 700; }
+  .btn-buy {
+    display: block; width: 100%;
+    background: var(--rose); color: #fff;
+    padding: 1rem; border-radius: 100px;
+    font-weight: 500; font-size: 1rem; text-align: center;
+    text-decoration: none; transition: background 0.2s;
+    border: none; cursor: pointer; font-family: 'DM Sans', sans-serif;
+  }
+  .btn-buy:hover { background: var(--rose-dark); }
+  .btn-quiz-alt {
+    display: block; width: 100%;
+    background: transparent; color: var(--deep);
+    padding: 0.875rem; border-radius: 100px;
+    font-weight: 400; font-size: 0.9rem; text-align: center;
+    text-decoration: none; border: 1px solid var(--border);
+    margin-top: 0.75rem; transition: border-color 0.2s;
+  }
+  .btn-quiz-alt:hover { border-color: var(--rose); }
+  .guarantee { display: flex; align-items: center; gap: 0.75rem; margin-top: 1.25rem; padding: 1rem; background: var(--sand); border-radius: 12px; }
+  .guarantee-icon { font-size: 1.5rem; }
+  .guarantee p { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+
+  /* FAQ */
+  .faq { background: var(--cream); }
+  .faq-list { max-width: 680px; margin-top: 3rem; }
+  .faq-item { border-bottom: 1px solid var(--border); padding: 1.25rem 0; }
+  .faq-q { font-weight: 500; color: var(--deep); font-size: 0.975rem; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+  .faq-q::after { content: '+'; color: var(--rose); font-size: 1.25rem; font-weight: 300; }
+  .faq-a { color: var(--muted); font-size: 0.875rem; line-height: 1.7; margin-top: 0.75rem; }
+
+  /* FINAL CTA */
+  .final-cta { background: var(--deep); padding: 100px 5%; text-align: center; }
+  .final-cta h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; color: #fff; margin-bottom: 1rem; }
+  .final-cta p { color: rgba(255,255,255,0.55); margin-bottom: 2rem; font-size: 1rem; }
+  .final-cta .btn-rose { font-size: 1rem; padding: 1rem 2.5rem; }
+
+  /* FOOTER */
+  footer { background: #1A0F0C; padding: 2rem 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  footer .logo { font-size: 1.1rem; }
+  footer p { color: rgba(255,255,255,0.3); font-size: 0.78rem; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-left { animation: fadeUp 0.6s ease forwards; }
+  .hero-right { animation: fadeUp 0.8s ease forwards; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Luna<span>Glow</span></div>
+  <ul>
+    <li><a href="#benefits">Benefits</a></li>
+    <li><a href="#ingredients">Ingredients</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+  </ul>
+  <a href="#offer" class="nav-cta">Shop Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">Science-backed skincare from within</div>
+    <h1>Your skin's<br>glow starts<br><em>from within.</em></h1>
+    <p>LunaGlow gummies deliver clinically studied vitamins and adaptogens directly to your cells — for visibly clearer, more radiant skin in as little as 4 weeks.</p>
+    <div class="hero-cta">
+      <a href="#offer" class="btn-rose">Shop Now — Free Shipping →</a>
+      <a href="#quiz" class="btn-ghost">Take the Skin Quiz</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-pill"><span>★ 4.9</span> from 3,200+ reviews</div>
+      <div class="trust-pill"><span>✓</span> Vegan & cruelty-free</div>
+      <div class="trust-pill"><span>✓</span> 60-day guarantee</div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="product-visual">
+      <div class="reviews-badge">Bestseller 🏆</div>
+      <div class="product-emoji">🍬</div>
+      <div class="product-name">LunaGlow Daily Gummies</div>
+      <div class="product-sub">30-day supply · Raspberry flavour</div>
+      <div class="rating-badge">
+        <div class="rating-stars">★★★★★</div>
+        <div style="margin-top:4px; font-size:0.75rem; color:rgba(255,255,255,0.7)">4.9 · 3,241 reviews</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ STRIP -->
+<div class="quiz-strip" id="quiz">
+  <div class="quiz-left">
+    <h2>Not sure where to start?</h2>
+    <p>Take our 2-minute quiz and get a free personalised routine — powered by AI.</p>
+  </div>
+  <div class="quiz-steps">
+    <div class="quiz-step"><div class="step-num">1</div><span class="step-text">Answer 5 questions</span></div>
+    <div class="quiz-step"><div class="step-num">2</div><span class="step-text">Get your skin profile</span></div>
+    <div class="quiz-step"><div class="step-num">3</div><span class="step-text">Receive your routine</span></div>
+  </div>
+  <a href="#" class="btn-quiz">Take the Quiz →</a>
+</div>
+
+<!-- BENEFITS -->
+<section class="benefits" id="benefits">
+  <div class="section-label">Why LunaGlow</div>
+  <h2 class="section-title">Beautiful skin shouldn't be complicated</h2>
+  <p class="section-sub">Two gummies a day. That's it. Our formula works synergistically with your body's natural processes for lasting results.</p>
+  <div class="benefits-grid">
+    <div class="benefit-card">
+      <div class="benefit-icon">✨</div>
+      <h3>Visible Radiance</h3>
+      <p>Marine collagen and Vitamin C work together to brighten and even out skin tone from the inside out.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">💧</div>
+      <h3>Deep Hydration</h3>
+      <p>Hyaluronic acid supports your skin's moisture barrier, reducing dryness and fine lines over time.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🌿</div>
+      <h3>Stress Defence</h3>
+      <p>Ashwagandha helps manage cortisol — one of the leading causes of breakouts and premature ageing.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🔬</div>
+      <h3>Science-Backed</h3>
+      <p>Every ingredient is clinically studied and dosed at therapeutic levels — not token amounts.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="section-label">How it works</div>
+  <h2 class="section-title">3 simple steps to your best skin</h2>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-circle">🧬</div>
+      <div class="step-num-label">Step 1</div>
+      <h3>Take the Quiz</h3>
+      <p>Tell us about your skin goals and concerns in under 2 minutes.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-circle">🍬</div>
+      <div class="step-num-label">Step 2</div>
+      <h3>Take 2 Gummies Daily</h3>
+      <p>Morning or night — whenever works for your routine.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-circle">🌟</div>
+      <div class="step-num-label">Step 3</div>
+      <h3>See the Glow</h3>
+      <p>Most customers notice visible changes within 3–4 weeks.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INGREDIENTS -->
+<section class="ingredients" id="ingredients">
+  <div class="ingredients-inner">
+    <div>
+      <div class="section-label">The formula</div>
+      <h2 class="section-title">Nothing hidden. Nothing harmful.</h2>
+      <p class="section-sub">We only use ingredients with strong clinical evidence — at dosages that actually work.</p>
+      <div class="ingredient-list">
+        <div class="ingredient-item">
+          <div class="ingredient-icon">🐟</div>
+          <div><h4>Marine Collagen Peptides</h4><p>Supports skin elasticity and reduces fine lines · 2500mg per serving</p></div>
+        </div>
+        <div class="ingredient-item">
+          <div class="ingredient-icon">🍊</div>
+          <div><h4>Vitamin C</h4><p>Brightens skin and boosts collagen synthesis · 500mg per serving</p></div>
+        </div>
+        <div class="ingredient-item">
+          <div class="ingredient-icon">💦</div>
+          <div><h4>Hyaluronic Acid</h4><p>Retains skin moisture and reduces dryness · 120mg per serving</p></div>
+        </div>
+        <div class="ingredient-item">
+          <div class="ingredient-icon">🌿</div>
+          <div><h4>Ashwagandha Extract</h4><p>Cortisol management and stress-related breakout prevention · 300mg</p></div>
+        </div>
+      </div>
+      <div class="cert-badges">
+        <span class="cert-badge">✓ Vegan</span>
+        <span class="cert-badge">✓ Gluten-Free</span>
+        <span class="cert-badge">✓ No Artificial Colours</span>
+        <span class="cert-badge">✓ Lab Tested</span>
+      </div>
+    </div>
+    <div class="gummy-visual">
+      <div class="gummy-big">🫙</div>
+      <div class="gummy-label">30-day supply</div>
+      <div style="color:rgba(255,255,255,0.35); font-size:0.8rem; margin-top:0.25rem;">60 gummies per jar · Raspberry flavour</div>
+      <div style="margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid rgba(255,255,255,0.08); width:100%; text-align:left;">
+        <div style="color:rgba(255,255,255,0.4); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.75rem;">Customer results timeline</div>
+        <div style="display:flex;flex-direction:column;gap:0.5rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;"><span style="color:rgba(255,255,255,0.6);font-size:0.82rem;">Week 1–2</span><span style="color:rgba(255,255,255,0.5);font-size:0.8rem;">Hydration improves</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;"><span style="color:rgba(255,255,255,0.6);font-size:0.82rem;">Week 3–4</span><span style="color:rgba(255,255,255,0.5);font-size:0.8rem;">Glow & clarity visible</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;"><span style="color:rgba(255,255,255,0.6);font-size:0.82rem;">Week 6–8</span><span style="color:rgba(255,255,255,0.5);font-size:0.8rem;">Fine lines noticeably reduced</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="reviews">
+  <div class="section-label">Real results</div>
+  <h2 class="section-title">3,200+ happy glowers</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-top">
+        <div class="testi-avatar">🌸</div>
+        <div><div class="stars">★★★★★</div><div class="verified">✓ Verified Purchase</div></div>
+      </div>
+      <blockquote>"I was sceptical but after 5 weeks my skin is genuinely glowing. My colleagues keep asking what I've changed in my routine."</blockquote>
+      <div class="testi-name">Priya M.</div>
+      <div class="testi-detail">Used for 2 months · Combination skin</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-top">
+        <div class="testi-avatar">🌺</div>
+        <div><div class="stars">★★★★★</div><div class="verified">✓ Verified Purchase</div></div>
+      </div>
+      <blockquote>"My hormonal breakouts have reduced so much. I think it's the Ashwagandha doing the heavy lifting. These taste amazing too."</blockquote>
+      <div class="testi-name">Sofia L.</div>
+      <div class="testi-detail">Used for 6 weeks · Acne-prone skin</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-top">
+        <div class="testi-avatar">🍀</div>
+        <div><div class="stars">★★★★★</div><div class="verified">✓ Verified Purchase</div></div>
+      </div>
+      <blockquote>"I've tried every serum out there. Nothing worked like this. My skin looks so much plumper and the fine lines around my eyes are fading."</blockquote>
+      <div class="testi-name">Rachel K.</div>
+      <div class="testi-detail">Used for 3 months · Dry/mature skin</div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section class="offer" id="offer">
+  <div class="offer-inner">
+    <div>
+      <div class="section-label">Limited time offer</div>
+      <h2 class="section-title">Start your glow journey today</h2>
+      <p class="section-sub">Free standard shipping on all orders. Subscribe & save an extra 20% every month. Cancel anytime.</p>
+      <div style="margin-top:2rem; display:flex; flex-direction:column; gap:0.75rem;">
+        <div style="display:flex;align-items:center;gap:0.75rem; padding:1rem; background:rgba(255,255,255,0.6); border-radius:12px; border:1px solid var(--border);">
+          <span style="font-size:1.25rem;">📦</span>
+          <div><div style="font-size:0.875rem;font-weight:500;color:var(--deep);">Free shipping on every order</div><div style="font-size:0.78rem;color:var(--muted);">Delivered in 3–5 business days</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.75rem; padding:1rem; background:rgba(255,255,255,0.6); border-radius:12px; border:1px solid var(--border);">
+          <span style="font-size:1.25rem;">🔄</span>
+          <div><div style="font-size:0.875rem;font-weight:500;color:var(--deep);">Subscribe & save 20%</div><div style="font-size:0.78rem;color:var(--muted);">Flexible — pause or cancel anytime</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.75rem; padding:1rem; background:rgba(255,255,255,0.6); border-radius:12px; border:1px solid var(--border);">
+          <span style="font-size:1.25rem;">🛡️</span>
+          <div><div style="font-size:0.875rem;font-weight:500;color:var(--deep);">60-day money-back guarantee</div><div style="font-size:0.78rem;color:var(--muted);">No questions asked — seriously</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="offer-box">
+      <span class="offer-tag">🌟 Most Popular</span>
+      <h3>LunaGlow Daily Gummies</h3>
+      <p style="font-size:0.85rem; color:var(--muted); margin-top:0.25rem;">30-day supply · Raspberry flavour · 60 gummies</p>
+      <div class="pricing">
+        <span class="price-main">$49</span>
+        <span class="price-old">$65</span>
+        <span class="price-save">Save 25%</span>
+      </div>
+      <div class="offer-perks">
+        <div class="offer-perk">60 gummies (2 per day)</div>
+        <div class="offer-perk">Free personalised skin plan</div>
+        <div class="offer-perk">Free shipping included</div>
+        <div class="offer-perk">60-day money-back guarantee</div>
+        <div class="offer-perk">Vegan, gluten-free, lab-tested</div>
+      </div>
+      <a href="#" class="btn-buy">Add to Cart — $49 →</a>
+      <a href="#quiz" class="btn-quiz-alt">Take the Skin Quiz First</a>
+      <div class="guarantee">
+        <span class="guarantee-icon">🛡️</span>
+        <p>Not happy? Get a full refund within 60 days — no questions, no hassle. We stand behind every jar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="section-label">Questions</div>
+  <h2 class="section-title">Frequently asked</h2>
+  <div class="faq-list">
+    <div class="faq-item"><div class="faq-q">How quickly will I see results?</div><div class="faq-a">Most customers notice improved hydration within 1–2 weeks. Visible glow and clarity improvements typically appear at 3–4 weeks. Maximum results show at 6–8 weeks of consistent use.</div></div>
+    <div class="faq-item"><div class="faq-q">Are LunaGlow gummies vegan?</div><div class="faq-a">Yes — completely vegan, gluten-free, and free from artificial colours and preservatives. Our marine collagen is sustainably sourced from deep-sea fish, not mammal-derived.</div></div>
+    <div class="faq-item"><div class="faq-q">Can I take them with other supplements?</div><div class="faq-a">LunaGlow is designed to work alongside most supplement routines. If you're on prescription medication, consult your GP before starting any new supplement.</div></div>
+    <div class="faq-item"><div class="faq-q">What's your returns policy?</div><div class="faq-a">We offer a 60-day money-back guarantee. If you're not completely satisfied, contact us and we'll issue a full refund — no questions asked.</div></div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <h2>Your best skin is<br><em style="color:var(--rose);">closer than you think.</em></h2>
+  <p>Join 3,200+ customers who've transformed their skin from the inside out.</p>
+  <a href="#offer" class="btn-rose">Shop LunaGlow — Free Shipping →</a>
+</section>
+
+<footer>
+  <div class="logo" style="color:#fff;">Luna<span>Glow</span></div>
+  <p>© 2025 LunaGlow. All rights reserved. · Spec project for portfolio purposes.</p>
+</footer>
+
+</body>
+</html>
